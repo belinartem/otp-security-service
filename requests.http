@@ -1,0 +1,74 @@
+### Register admin
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "login": "admin",
+  "password": "123456",
+  "role": "ADMIN"
+}
+
+### Register user
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "login": "user1",
+  "password": "123456",
+  "role": "USER",
+  "email": "user@example.com",
+  "phone": "79990000000",
+  "telegramChatId": "123456789"
+}
+
+### Login user
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "user1",
+  "password": "123456"
+}
+
+### Generate OTP to file
+POST http://localhost:8080/api/user/otp/generate
+Content-Type: application/json
+Authorization: Bearer {{user_token}}
+
+{
+  "operationId": "PAYMENT_123",
+  "channel": "FILE"
+}
+
+### Validate OTP
+POST http://localhost:8080/api/user/otp/validate
+Content-Type: application/json
+Authorization: Bearer {{user_token}}
+
+{
+  "operationId": "PAYMENT_123",
+  "code": "123456"
+}
+
+### Login admin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "admin",
+  "password": "123456"
+}
+
+### Get users
+GET http://localhost:8080/api/admin/users
+Authorization: Bearer {{admin_token}}
+
+### Update OTP config
+PUT http://localhost:8080/api/admin/otp-config
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "codeLength": 6,
+  "ttlSeconds": 300
+}

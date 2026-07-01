@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+.vscode/
+*.iml
+.env
+logs/
+otp_codes.txt
+src/main/resources/application-local.properties
